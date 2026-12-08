@@ -76,3 +76,6 @@ def excluir(autor_id):
     except sqlite3.IntegrityError:
         return jsonify(erro="Autor possui livros cadastrados; exclua os livros antes."), 409
     return jsonify(mensagem="Autor excluído com sucesso."), 200
+
+
+#Jhonathan Magalhães
