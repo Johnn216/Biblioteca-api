@@ -57,3 +57,6 @@ def init_db(app):
             )
         db.commit()
     app.teardown_appcontext(close_db)
+
+
+#Jhonathan Magalhães
