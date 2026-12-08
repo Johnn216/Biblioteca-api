@@ -104,3 +104,5 @@ def excluir(livro_id):
     db.execute("DELETE FROM livros WHERE id = ?", (livro_id,))
     db.commit()
     return jsonify(mensagem="Livro excluído com sucesso."), 200
+
+#Jhonathan Magalhães
