@@ -71,3 +71,7 @@ def perfil():
     if usuario is None:
         return jsonify(erro="Usuário não encontrado."), 404
     return jsonify(dict(usuario)), 200
+
+
+
+#Jhonathan Magalhães
