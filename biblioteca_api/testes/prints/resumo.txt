@@ -1,0 +1,16 @@
+1. Cadastrar um autor: POST /autores -> 201 (esperado 201) OK
+2. Consultar todos os autores: GET /autores -> 200 (esperado 200) OK
+3. Consultar autor pelo identificador: GET /autores/1 -> 200 (esperado 200) OK
+4. Atualizar um autor: PUT /autores/1 -> 200 (esperado 200) OK
+5. Excluir um autor: DELETE /autores/2 -> 200 (esperado 200) OK
+6. Cadastrar livro relacionado a um autor: POST /livros -> 201 (esperado 201) OK
+7. Consultar livros com informações dos autores: GET /livros -> 200 (esperado 200) OK
+8. Atualizar um livro: PUT /livros/1 -> 200 (esperado 200) OK
+9. Excluir um livro: DELETE /livros/1 -> 200 (esperado 200) OK
+10. Cadastrar um usuário: POST /cadastro -> 201 (esperado 201) OK
+11. Realizar login e obter o JWT: POST /login -> 200 (esperado 200) OK
+12. Acessar /perfil com token válido: GET /perfil -> 200 (esperado 200) OK
+13. Tentar acessar /perfil sem token: GET /perfil -> 401 (esperado 401) OK
+14. Tentar cadastrar livro como usuário comum: POST /livros -> 403 (esperado 403) OK
+15. Cadastrar livro como administrador: POST /livros -> 201 (esperado 201) OK
+16. Tentar consultar registro inexistente: GET /livros/9999 -> 404 (esperado 404) OK

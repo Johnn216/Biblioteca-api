@@ -1,0 +1,112 @@
+[OK ]  1. Cadastrar um autor
+      POST /autores  ->  201 (esperado 201)
+      corpo enviado: {"nome": "Machado de Assis", "nacionalidade": "Brasileira"}
+      resposta: {"id": 1, "nome": "Machado de Assis", "nacionalidade": "Brasileira"}
+
+[OK ]  2. Consultar todos os autores
+      GET /autores  ->  200 (esperado 200)
+      resposta: [{"id": 1, "nome": "Machado de Assis", "nacionalidade": "Brasileira"}]
+
+[OK ]  3. Consultar autor pelo id
+      GET /autores/1  ->  200 (esperado 200)
+      resposta: {"id": 1, "nome": "Machado de Assis", "nacionalidade": "Brasileira"}
+
+[OK ]  4. Atualizar um autor
+      PUT /autores/1  ->  200 (esperado 200)
+      corpo enviado: {"nome": "Joaquim Maria Machado de Assis", "nacionalidade": "Brasileira"}
+      resposta: {"id": 1, "nome": "Joaquim Maria Machado de Assis", "nacionalidade": "Brasileira"}
+
+[OK ]  5. Excluir um autor
+      DELETE /autores/2  ->  200 (esperado 200)
+      resposta: {"mensagem": "Autor excluído com sucesso."}
+
+[OK ]  6. Cadastrar livro relacionado a um autor
+      POST /livros  ->  201 (esperado 201)
+      corpo enviado: {"titulo": "Dom Casmurro", "ano": 1899, "autor_id": 1}
+      resposta: {"id": 1, "titulo": "Dom Casmurro", "ano": 1899, "autor": {"id": 1, "nome": "Joaquim Maria Machado de Assis", "nacionalidade": "Brasileira"}}
+
+[OK ]  7. Consultar livros com dados dos autores (JOIN)
+      GET /livros  ->  200 (esperado 200)
+      resposta: [{"id": 1, "titulo": "Dom Casmurro", "ano": 1899, "autor": {"id": 1, "nome": "Joaquim Maria Machado de Assis", "nacionalidade": "Brasileira"}}]
+
+[OK ]  8. Atualizar um livro
+      PUT /livros/1  ->  200 (esperado 200)
+      corpo enviado: {"titulo": "Dom Casmurro (ed. revisada)", "ano": 1900, "autor_id": 1}
+      resposta: {"id": 1, "titulo": "Dom Casmurro (ed. revisada)", "ano": 1900, "autor": {"id": 1, "nome": "Joaquim Maria Machado de Assis", "nacionalidade": "Brasileira"}}
+
+[OK ]  9. Excluir um livro
+      DELETE /livros/1  ->  200 (esperado 200)
+      resposta: {"mensagem": "Livro excluído com sucesso."}
+
+[OK ] 10. Cadastrar um usuário
+      POST /cadastro  ->  201 (esperado 201)
+      corpo enviado: {"nome": "Maria Leitora", "email": "maria@email.com", "senha": "senha123"}
+      resposta: {"id": 2, "nome": "Maria Leitora", "email": "maria@email.com", "perfil": "usuario"}
+
+[OK ] 11. Login e obtenção do JWT
+      POST /login  ->  200 (esperado 200)
+      corpo enviado: {"email": "maria@email.com", "senha": "senha123"}
+      resposta: {"access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc5Njc1MTU0MiwianRpIjoiNGE1ODIzNWQtZWNmOC00MmQ4LTk5YjItYTk3YzE0MDFjMDU5IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjIiLCJuYmYiOjE3OTY3NTE1NDIsImNzcmYiOiIwMTNkYWVlZS1jMzAzLTRiNzItOWE5Ny00MDVmZmQ5NjRlZGMiLCJleHAiOjE3OTY3NTI0NDIsI
+
+[OK ] 12. Acessar /perfil com token válido
+      GET /perfil  ->  200 (esperado 200)
+      resposta: {"id": 2, "nome": "Maria Leitora", "email": "maria@email.com", "perfil": "usuario"}
+
+[OK ] 13. Acessar /perfil sem token
+      GET /perfil  ->  401 (esperado 401)
+      resposta: {"erro": "Token ausente. Envie 'Authorization: Bearer <token>'."}
+
+[OK ] 14. Cadastrar livro como usuário comum
+      POST /livros  ->  403 (esperado 403)
+      corpo enviado: {"titulo": "Memórias Póstumas", "ano": 1881, "autor_id": 1}
+      resposta: {"erro": "Acesso negado: apenas administradores."}
+
+[OK ] 15. Cadastrar livro como administrador
+      POST /livros  ->  201 (esperado 201)
+      corpo enviado: {"titulo": "Memórias Póstumas de Brás Cubas", "ano": 1881, "autor_id": 1}
+      resposta: {"id": 2, "titulo": "Memórias Póstumas de Brás Cubas", "ano": 1881, "autor": {"id": 1, "nome": "Joaquim Maria Machado de Assis", "nacionalidade": "Brasileira"}}
+
+[OK ] 16. Consultar registro inexistente
+      GET /livros/9999  ->  404 (esperado 404)
+      resposta: {"erro": "Livro não encontrado."}
+
+--- extras de erro ---
+
+[OK ] E1. Cadastrar autor sem nome
+      POST /autores  ->  400 (esperado 400)
+      corpo enviado: {"nacionalidade": "X"}
+      resposta: {"erro": "Campo obrigatório: nome."}
+
+[OK ] E2. Livro com autor inexistente
+      POST /livros  ->  404 (esperado 404)
+      corpo enviado: {"titulo": "Fantasma", "autor_id": 999}
+      resposta: {"erro": "Autor informado não existe."}
+
+[OK ] E3. E-mail duplicado no cadastro
+      POST /cadastro  ->  409 (esperado 409)
+      corpo enviado: {"nome": "Maria", "email": "maria@email.com", "senha": "x"}
+      resposta: {"erro": "E-mail já cadastrado."}
+
+[OK ] E4. Login com senha errada
+      POST /login  ->  401 (esperado 401)
+      corpo enviado: {"email": "maria@email.com", "senha": "errada"}
+      resposta: {"erro": "E-mail ou senha inválidos."}
+
+[OK ] E5. Token inválido
+      GET /perfil  ->  401 (esperado 401)
+      resposta: {"erro": "Token inválido."}
+
+[OK ] E6. Excluir autor que ainda tem livros
+      DELETE /autores/1  ->  409 (esperado 409)
+      resposta: {"erro": "Autor possui livros cadastrados; exclua os livros antes."}
+
+[OK ] E7. Atualizar autor inexistente
+      PUT /autores/9999  ->  404 (esperado 404)
+      corpo enviado: {"nome": "Ninguém"}
+      resposta: {"erro": "Autor não encontrado."}
+
+[OK ] E8. Rota inexistente
+      GET /nao-existe  ->  404 (esperado 404)
+      resposta: {"erro": "The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again."}
+
+RESULTADO: 24/24 cenários com o status esperado
